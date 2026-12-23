@@ -1,0 +1,89 @@
+{
+  "name": "spork-mcp",
+  "displayName": "Spork — Web & Media MCP Tools",
+  "description": "Register Spork's hosted OAuth 2.1 remote MCP server (screenshots, HTML to PDF, URL to Markdown/JSON, background removal, image transforms, Whisper audio, FLUX.2) in VS Code with one install.",
+  "version": "1.0.0",
+  "publisher": "spork-run",
+  "license": "MIT",
+  "icon": "icon.png",
+  "homepage": "https://spork.run/agents/vscode",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/spork-run/vscode-spork"
+  },
+  "bugs": {
+    "url": "https://github.com/spork-run/vscode-spork/issues"
+  },
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "AI",
+    "Other"
+  ],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "copilot",
+    "screenshots",
+    "html-to-pdf",
+    "markdown",
+    "background-removal",
+    "whisper",
+    "spork"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onCommand:spork.useHostedMcp",
+    "onCommand:spork.useSandboxMcp",
+    "onCommand:spork.openDashboard",
+    "onCommand:spork.openDocs"
+  ],
+  "contributes": {
+    "mcpServerDefinitionProviders": [
+      {
+        "id": "spork.mcpProvider",
+        "label": "Spork Web & Media Tools"
+      }
+    ],
+    "configuration": {
+      "title": "Spork",
+      "properties": {
+        "spork.mode": {
+          "type": "string",
+          "enum": [
+            "hosted",
+            "sandbox"
+          ],
+          "enumDescriptions": [
+            "Hosted OAuth 2.1 MCP server at https://mcp.spork.run/mcp (1,000 free trial credits, all 8 tools, spend caps).",
+            "Zero-auth keyless sandbox at https://mcp.spork.run/try (10 free credits/week, no account required)."
+          ],
+          "default": "hosted",
+          "description": "Which Spork remote MCP endpoint to expose to VS Code agents."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "spork.useHostedMcp",
+        "title": "Spork: Use Hosted OAuth MCP (/mcp)"
+      },
+      {
+        "command": "spork.useSandboxMcp",
+        "title": "Spork: Use Keyless Sandbox MCP (/try)"
+      },
+      {
+        "command": "spork.openDashboard",
+        "title": "Spork: Open Dashboard & Credit Balance"
+      },
+      {
+        "command": "spork.openDocs",
+        "title": "Spork: Open MCP Documentation"
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}
