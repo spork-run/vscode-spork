@@ -3,7 +3,7 @@
   "displayName": "Spork — Web & Media MCP Tools",
   "description": "Register Spork's hosted OAuth 2.1 remote MCP server (screenshots, HTML to PDF, URL to Markdown/JSON, background removal, image transforms, Whisper audio, FLUX.2) in VS Code with one install.",
   "version": "1.0.0",
-  "publisher": "spork-run",
+  "publisher": "Spork",
   "license": "MIT",
   "icon": "icon.png",
   "homepage": "https://spork.run/agents/vscode",
